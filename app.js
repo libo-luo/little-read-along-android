@@ -16,7 +16,9 @@ function openBook(b,pos=0){resumeIndex=pos;nav('read/'+b.id)}
 function modal(title,children){document.querySelector('#infoTitle').textContent=title;document.querySelector('#infoBody').replaceChildren(...children);info.showModal()}
 document.querySelector('#closeInfo').onclick=()=>info.close();
 info.addEventListener('click',e=>{if(e.target===info){const p=info.getBoundingClientRect();if(e.clientX<p.left||e.clientX>p.right||e.clientY<p.top||e.clientY>p.bottom)info.close()}});
-function header(home){const h=el('header',home?'':'inner');if(!home)h.append(button('‹ 返回','back',back));h.append(el('span','',home?'小小跟读':'小小跟读  /  阅读室'));app.append(h)}
+function header(home){const h=el('header',home?'':'inner');if(!home)h.append(button('‹ 返回','back',back));h.append(el('span','',home?'小小跟读':'小小跟读  /  阅读室'));
+ if(home){const link=el('a','download-link','下载安卓版');link.href='./download/';h.append(link)}
+ app.append(h)}
 function home(){
  header(true);app.append(el('h1','','儿童英语晨读'));
  const cols=el('div','columns'),card=el('section','card'),side=el('section','side'),actions=el('div','stack');
