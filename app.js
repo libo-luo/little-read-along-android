@@ -26,6 +26,8 @@ function home(){
  card.append(el('div','eyebrow',b.stage+'  ·  第 '+b.number+' / '+course.length+' 篇'),el('h2','title',b.title),el('p','chinese',b.zhTitle));
  actions.append(wide(last?'继续晨读  ▶':'从第一篇开始  ▶','primary',()=>openBook(b,last?Number(get('index')):0)),wide('选择读物  ·  100 篇','pale',()=>nav('shelf/stage')));card.append(actions);
  side.append(el('h2','','我的课文'),wide('＋  导入课文照片','pale',()=>modal('导入课文照片',[el('p','','安卓版支持拍照或从相册选图，校对英文后生成领读音频。网页预览可直接试听内置读物。')])),el('p','hint','安卓版支持拍照或从相册导入自己的课文。'),el('h3','','学而思原书选读'),wide('一名足球运动员   ›','',()=>openBook(BOOKS.demo)));
+ const sample=el('a','sample-link','看公开样页：我的朋友、一只肥猫');
+ sample.href='https://detail.youzan.com/show/goods?alias=1yhi6mn9m4y2fbe&from_source=gbox_seo';sample.target='_blank';sample.rel='noopener noreferrer';side.append(sample);
  cols.append(card,side);app.append(cols)
 }
 function shelf(field,group){header(false);const key=field==='group'?'group':'stage';app.append(el('h1','',group||'选择读物'));
