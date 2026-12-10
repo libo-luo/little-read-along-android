@@ -25,10 +25,20 @@ function home(){
  const last=BOOKS[get('last')],b=last||course[0];
  card.append(el('div','eyebrow',b.stage+'  ·  第 '+b.number+' / '+course.length+' 篇'),el('h2','title',b.title),el('p','chinese',b.zhTitle));
  actions.append(wide(last?'继续晨读  ▶':'从第一篇开始  ▶','primary',()=>openBook(b,last?Number(get('index')):0)),wide('选择读物  ·  100 篇','pale',()=>nav('shelf/stage')));card.append(actions);
- side.append(el('h2','','我的课文'),wide('＋  导入课文照片','pale',()=>modal('导入课文照片',[el('p','','安卓版支持拍照或从相册选图，校对英文后生成领读音频。网页预览可直接试听内置读物。')])),el('p','hint','安卓版支持拍照或从相册导入自己的课文。'),el('h3','','学而思原书选读'),wide('一名足球运动员   ›','',()=>openBook(BOOKS.demo)));
- const sample=el('a','sample-link','看公开样页：我的朋友、一只肥猫');
- sample.href='https://detail.youzan.com/show/goods?alias=1yhi6mn9m4y2fbe&from_source=gbox_seo';sample.target='_blank';sample.rel='noopener noreferrer';side.append(sample);
+ side.append(el('h2','','我的课文'),wide('＋  导入课文照片','pale',()=>modal('导入课文照片',[el('p','','安卓版支持拍照或从相册选图，校对英文后生成领读音频。网页预览可直接试听内置读物。')])),el('p','hint','安卓版支持拍照或从相册导入自己的课文。'),el('h3','','学而思原书选读'),wide('打开学而思选读   ›','',()=>nav('samples')));
  cols.append(card,side);app.append(cols)
+}
+function sampleLink(text,url){const a=el('a','sample-link',text+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function samples(){
+ header(false);app.append(el('h1','','学而思原书选读'));
+ app.append(wide('Day 91 · 一名足球运动员   ›','entry',()=>openBook(BOOKS.demo)));
+ let last='';
+ for(const b of Object.values(BOOKS).filter(v=>v.sampleGroup)){
+  if(b.sampleGroup!==last){last=b.sampleGroup;app.append(el('h2','sample-section',last))}
+  const btn=button('','entry',()=>openBook(b));btn.append(el('span','',b.zhTitle+'   ›'),el('span','sub',b.sampleNote));app.append(btn)
+ }
+ app.append(el('h2','sample-section','更多公开样页'));
+ for(const ref of SAMPLE_REFS){const row=el('div');row.append(sampleLink(ref.label,ref.url));app.append(row)}
 }
 function shelf(field,group){header(false);const key=field==='group'?'group':'stage';app.append(el('h1','',group||'选择读物'));
  if(!group){const tabs=el('div','row');for(const [type,label] of [['stage','按难度'],['group','按主题']])tabs.append(button(label,key===type?'on':'pale',()=>{history.replaceState(history.state,'','#shelf/'+type);render()}));app.append(tabs)}
@@ -65,7 +75,8 @@ function source(b){const parts=[el('p','',b.originalTitle||b.title),el('p','',b.
 function reader(b){
  current=b;index=Math.max(0,Math.min(b.lines.length-1,(resumeIndex??(get('last')===b.id?Number(get('index')):0))||0));resumeIndex=null;save();
  app.className='reader';header(false);const grid=el('div','read-grid'),head=el('section','read-head'),pane=el('section','pane');
- head.append(el('div','eyebrow',b.number?b.stage+' · 第 '+b.number+' 篇':'英语领读'),el('h1','title',b.title),el('p','chinese',b.zhTitle));
+ head.append(el('div','eyebrow',b.number?b.stage+' · 第 '+b.number+' 篇':(b.sampleNote||'英语领读')),el('h1','title',b.title),el('p','chinese',b.zhTitle));
+ if(b.sampleSource)head.append(sampleLink('查看公开样页',b.sampleSource));
  if(b.source)head.append(button('作品出处与授权','link',()=>source(b)));
  const tabs=el('div','row tabs');modes.forEach((label,i)=>{const btn=button(label,'',()=>{stop();mode=i;refresh()});btn.dataset.mode=i;tabs.append(btn)});
  const hint=el('p','hint space');hint.id='hint';const speeds=el('div','row speed');speeds.append(el('span','','语速'));
@@ -76,7 +87,7 @@ function reader(b){
  if(b.number&&b.number<course.length)row.append(button('下一篇  ›','pale next',()=>{resumeIndex=0;history.replaceState(history.state,'','#read/'+course[b.number].id);render()}));
  foot.append(status,row);app.append(foot);refresh(true)
 }
-function render(){stop();current=null;app.replaceChildren();app.className='';window.scrollTo(0,0);const [view,id,name]=location.hash.slice(1).split('/');if(view==='read'&&BOOKS[id])reader(BOOKS[id]);else if(view==='shelf')shelf(id,name?decodeURIComponent(name):'');else home()}
+function render(){stop();current=null;app.replaceChildren();app.className='';window.scrollTo(0,0);const [view,id,name]=location.hash.slice(1).split('/');if(view==='read'&&BOOKS[id])reader(BOOKS[id]);else if(view==='samples')samples();else if(view==='shelf')shelf(id,name?decodeURIComponent(name):'');else home()}
 window.addEventListener('popstate',render);
 window.addEventListener('pagehide',()=>{stop();if(current)refresh()});
 render();

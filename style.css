@@ -3,3 +3,5 @@
 @media(min-width:680px){#app{padding:16px 30px 20px}.columns{grid-template-columns:1fr 1fr}.read-grid{flex-direction:row;gap:22px}.read-head{width:245px}.read-head .title{font-size:32px}.line{font-size:23px}.reader{max-height:100dvh}.foot{margin-top:7px}}@media(max-height:540px) and (max-width:679px){.reader{height:auto;min-height:100dvh}.read-grid,.pane,.lines{overflow:visible}.foot{position:sticky;bottom:0;background:var(--paper)}}
 .download-link{margin-left:auto;font-size:15px;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:10px 0}
 .sample-link{display:inline-block;color:var(--green);font-size:14px;margin-top:8px;padding:5px 0;text-underline-offset:3px}
+
+.sample-section{font-size:17px;color:var(--green);margin:18px 0 8px}
